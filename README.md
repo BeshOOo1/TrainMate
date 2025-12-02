@@ -1,108 +1,160 @@
-# 🏋️‍♂️ TrainMate – Gym Management System
+📘 GymAppSystemSolution – ASP.NET MVC Project
 
-**TrainMate** is a full-featured **Gym Management System** built with **ASP.NET Core MVC**, following **Clean Architecture** and industry best practices.
-It enables gym administrators to efficiently manage members, trainers, sessions, bookings, and attendance — all within one streamlined platform.
+A professional and well‑structured ASP.NET MVC Gym Management System that follows clean architecture principles and separation of concerns across three main layers:
 
----
+Presentation Layer (PL) – UI Controllers & Views
 
-## 🚀 Key Features
+Business Logic Layer (BLL) – Services, ViewModels, AutoMapper
 
-- 🧍 Manage **Members**, **Trainers**, and **Membership Plans**  
-- 📅 Create & Manage **Training Sessions** with live slot tracking  
-- 📝 Book sessions and manage **Attendance** easily  
-- 🔐 Secure **Role-Based Authentication** (SuperAdmin / Admin)  
-- 🧱 Built with **Layered Clean Architecture** for long-term maintainability  
-- 💻 Modern responsive UI using **Bootstrap 5**
+Data Access Layer (DAL) – EF Core, Repositories, Migrations
 
----
+🏛 Architecture Overview
 
-## ⚙️ Tech Stack
+The solution is divided into a clean, scalable N‑Tier Architecture:
 
-| Category | Technology |
-|-----------|-------------|
-| 💻 Backend | ASP.NET Core 9 MVC |
-| 🧩 ORM | Entity Framework Core |
-| 🗃️ Database | Microsoft SQL Server |
-| 🧠 Mapping | AutoMapper |
-| 🧱 Architecture | Repository & Unit of Work |
-| 💉 Dependency Injection | Built-in ASP.NET Core DI |
-| 🔐 Authentication | ASP.NET Identity (Role-based) |
-| 🎨 Frontend | Bootstrap 5, jQuery, Font Awesome |
+GymManagementSystemSolution │ ├── GymManagementPL (Presentation Layer) │ ├── Controllers │ ├── Views │ └── wwwroot │ ├── GymManagementBLL (Business Logic Layer) │ ├── Services │ ├── ViewModels │ └── MappingProfiles │ └── GymManagementDAL (Data Access Layer) ├── Entities ├── Configurations ├── Repositories ├── Contexts └── Migrations
+✨ Features
 
----
+Full management for Members, Trainers, Plans, Sessions, Categories
 
-## 🧩 Solution Structure
+Member Progress Tracking through Health Records
 
-```
-├── GymManagementPL # Presentation Layer (MVC Controllers & Views)
-├── GymManagementBLL # Business Logic Layer (Services, ViewModels)
-├── GymManagementDAL # Data Access Layer (Repositories, Entities, Context)
-├── GymManagementSystem.sln # Main Solution File
-```
+Session booking & attendance system
 
----
+Authentication & Authorization using Identity
 
-### 🧱 Design Patterns Used
+Generic Repository + UnitOfWork Pattern
 
-| Pattern | Description |
-|----------|-------------|
-| 💉 **Dependency Injection (DI)** | Provides loose coupling between classes and promotes testability. |
-| 🗂️ **Repository Pattern** | Centralizes data access logic and keeps EF Core usage consistent. |
-| 🔁 **Unit of Work Pattern** | Ensures all database operations within a transaction are atomic. |
-| 🧠 **Service Layer Pattern** | Encapsulates business logic and keeps controllers lightweight. |
-| 🔄 **AutoMapper** | Automatically maps between Entities and ViewModels. |
-| 📎 **Utility & Attachment Services** | Handles reusable logic such as file uploads and shared helpers. |
+Full use of EF Core Fluent API configurations
 
----
+AutoMapper integrated for mapping between Entities and ViewModels
 
-## 🧭 Getting Started
+🧱 Technologies & Tools
 
-### 1️⃣ Clone the repository
+ASP.NET MVC 5 / .NET Core
 
-   ```bash
-   git clone https://github.com/Michael-Moris/TrainMate.git
-   cd TrainMate
-   ```
+Entity Framework Core
 
-### 2️⃣ Open the project
+SQL Server
 
-   Open TrainMate.sln in Visual Studio and set GymManagementPL as the startup project.
-   
-### 3️⃣ Configure the database connection
+AutoMapper
 
-   Update the connection string inside appsettings.json if needed:
-   
-   ```json
-   "ConnectionStrings": {
-     "DefaultConnection": "Server=.;Database=TrainMateDB;Trusted_Connection=True;TrustServerCertificate=True;"
-   }
-   ```
+Repository Pattern + Unit of Work
 
-### 4️⃣ Apply database migrations
+🗂 Data Access Layer (DAL)
 
-   ```bash
-   update-database
-   ```
+Components
 
-### 5️⃣ Run the project
+Entities: Member, Trainer, Category, Plan, Session, Membership, HealthRecord, MemberSession, etc.
 
-   Press F5 or click Run — the app will open automatically
-   
----
+DbContext with full configurations
 
-## 👥 Login Accounts
+Fluent API Configurations in separate files
 
-| Role | Email | Password |
-|------|--------|-----------|
-|  **SuperAdmin** | `michaelmorisdev@gmail.com` | `P@ssw0rd` |
-|  **Admin** | `markspector@gmail.com` | `P@ssw0rd` |
+Migrations for database versioning
 
----
+Repositories for database operations
 
-## 🤝 Contributing  
-Contributions, issues, and feature requests are always welcome!  
-If you’d like to improve **TrainMate**, feel free to **fork** the repository, make your changes, and **submit a pull request**.  
+Repository Structure
 
-⭐ Don’t forget to give the project a **star** if you find it helpful!
+GenericRepository – common CRUD logic
 
----
+MemberSessionRepository – custom logic
+
+SessionRepository – specialized operations
+
+UnitOfWork – manages all repositories
+
+🧠 Business Logic Layer (BLL)
+
+This layer contains:
+
+Services for handling business rules
+
+ViewModels grouped by modules (Account, Member, Plan, Session, Trainer)
+
+MappingProfiles for converting entities ↔ view models
+
+ViewModels are divided into structured folders for clarity.
+
+🎨 Presentation Layer (PL)
+
+Handles all user‑facing logic:
+
+Controllers:
+
+AccountController
+
+HomeController
+
+MemberController
+
+MemberSessionController
+
+PlanController
+
+SessionController
+
+TrainerController
+
+Views (Razor)
+
+Static files under wwwroot
+
+🗃 Main Database Tables
+
+Members
+
+Trainers
+
+Categories
+
+Plans
+
+Sessions
+
+MemberSessions
+
+Memberships
+
+HealthRecords
+
+🎯 Project Objectives
+
+Build a scalable Gym Management System
+
+Practice Clean Architecture (DAL, BLL, PL separation)
+
+Apply Repository + Unit of Work patterns
+
+Strengthen knowledge in EF Core & Fluent Configurations
+
+Implement AutoMapper correctly
+
+🧭 Getting Started
+🚀 How to Run the Project
+Clone the Repository git clone https://github.com/BeshOOo1/GymAppSystemSolution
+Configure the database connection
+Update the connection string inside appsettings.json if needed:
+
+"ConnectionStrings": {
+"DefaultConnection": "Server= DESKTOP-5K15M44; Database = GymManagementSystemDB; Trusted_Connection = True; TrustServerCertificate=True;"
+}
+Apply database migrations
+update-database
+Run the project
+Press F5 or click Run — the app will open automatically
+👥 Login Accounts
+Role Email Password
+SuperAdmin mohamedbesher44@gmail.com Mm241011#
+Admin bodybesher@gmail.com P@ssw0rd
+👨‍💻 Author
+
+Developed by mohamed besher.
+
+If you want to add screenshots, diagrams, or installation videos — I can prepare them for you anytime.
+🤝 Contributing
+Contributions, issues, and feature requests are always welcome!
+If you’d like to improve TrainMate, feel free to fork the repository, make your changes, and submit a pull request.
+
+⭐ Don’t forget to give the project a star if you find it helpful!

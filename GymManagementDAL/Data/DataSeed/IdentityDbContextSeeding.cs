@@ -42,15 +42,15 @@ namespace GymManagementDAL.Data.DataSeed
                         PhoneNumber = "01212439252"
                     };
 
-                    userManager.CreateAsync(MainAdmin, "Mm241011#").Wait();
+                    userManager.CreateAsync(MainAdmin, "P@ssw0rd").Wait();
                     userManager.AddToRoleAsync(MainAdmin, "SuperAdmin").Wait();
 
                     var Admin01 = new ApplicationUser()
                     {
-                        FirstName = "Body",
+                        FirstName = "Abdelrahman",
                         LastName = "Besher",
-                        UserName = "BodyBesher",
-                        Email = "bodybesher@gmail.com",
+                        UserName = "AbdelrahmanBesher",
+                        Email = "abdelrahmanbesher@gmail.com",
                         PhoneNumber = "01270642872"
                     };
 
